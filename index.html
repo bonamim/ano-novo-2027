@@ -70,6 +70,16 @@ nav,#msg{transition:opacity .4s}
 .sel{outline:4px solid #fff;outline-offset:2px}
 #kinds button.sel{background:#fff8ea;color:#03181f;outline:0}
 #padbar{padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 12px);gap:10px}
+#wishes{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:132px;width:min(46vw,380px);max-height:52vh;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px;z-index:3;pointer-events:none;overflow:hidden}
+@media(max-width:640px){#wishes{bottom:122px;width:min(70vw,300px)}}
+.wish{max-width:100%;background:#03181fd9;border:2px solid var(--wc,#ffe27a);color:#fff8ea;border-radius:15px;padding:7px 14px;font-weight:800;font-size:clamp(14px,2.3vmin,23px);line-height:1.2;text-align:left;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .5s,transform .5s;overflow-wrap:anywhere;box-shadow:0 5px 20px #0008}
+.wish b{display:block;font-size:.62em;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--wc,#ffe27a);opacity:.9;margin-bottom:1px}
+.wish.show{opacity:1;transform:none}
+#msgrow{padding-top:10px}
+#msg-in{flex:1;min-height:48px;font:600 16px Nunito,system-ui,sans-serif;padding:10px 14px;border-radius:14px;border:2px solid #fff8ea66;background:#03181f;color:#fff8ea}
+#msg-in::placeholder{color:#fff8ea88}
+#msg-send{min-height:48px}
+#msg-note{text-align:center;font-size:14px;min-height:1.1em;color:#ffe27a;margin:4px 16px 0}
 #padbar button{min-height:44px;font-size:15px;padding:8px 16px}
 #padbar .pop button{min-height:46px}
 </style>
@@ -114,9 +124,12 @@ nav,#msg{transition:opacity .4s}
 </nav>
 </main>
 <div id="crowd" aria-live="off"></div>
+<div id="wishes" aria-live="polite"></div>
 <section id="pad" hidden>
 <h2 id="pt"></h2><p id="ps"></p>
 <div id="area"><span id="padtap">Toca para lançar um foguete na TV</span></div>
+<div class="row" id="msgrow"><input id="msg-in" type="text" maxlength="100" autocomplete="off" placeholder="Mensagem para 2027…"><button id="msg-send">Enviar</button></div>
+<div id="msg-note"></div>
 <p class="lbl" id="lblColor"></p>
 <div class="row" id="cols"></div>
 <p class="lbl" id="lblShape"></p>
@@ -147,7 +160,7 @@ const T={
  kinds:{bola:'Bola',estrela:'Estrela',coracao:'Coração'},
  hint:'Não ouves nada? Aumenta o volume do aparelho e da TV.',block:'O browser está a bloquear o som. Toca outra vez.',
  tooSoon:'Falta muito pouco para a meia-noite real. Já não dá para simular!',ios:'No Safari: Partilhar, depois "Adicionar ao ecrã principal".',
- newqrAsk:'Toca outra vez para criar um código novo e desligar os telemóveis atuais.'},
+ newqrAsk:'Toca outra vez para criar um código novo e desligar os telemóveis atuais.',msgPh:'Mensagem para 2027…',msgSend:'Enviar',msgSent:'Enviada para a TV!',msgWait:'Espera um pouco…',msgTag:'Mensagem para 2027'},
 'pt-BR':{title:'Contagem para 2027',almost:'Tá quase!',together:'Todos juntos!',happy:'Feliz Ano Novo!',
  subWait:'A contagem final começa às 23:50. Quanto mais fogos, maior o final!',subHouses:'A cada minuto acende mais uma luz',subReady:'Todo mundo pronto pra contar em voz alta',subEnd:'Toque no céu pra soltar mais fogos',
  sOn:'Ligar som',sTest:'Testar som',mute:'Silenciar',sim:'Simular o final',sim10:'Simular as 23:50',full:'Tela cheia',install:'Instalar app',back:'Relógio real',newqr:'Novo código',more:'Mais',upd:'Atualizar',updating:'Atualizando…',
@@ -157,7 +170,7 @@ const T={
  kinds:{bola:'Bola',estrela:'Estrela',coracao:'Coração'},
  hint:'Não ouve nada? Aumente o volume do aparelho e da TV.',block:'O navegador está bloqueando o som. Toque de novo.',
  tooSoon:'Falta muito pouco pra meia-noite de verdade. Não dá mais pra simular!',ios:'No Safari: Compartilhar, depois "Adicionar à Tela de Início".',
- newqrAsk:'Toque de novo pra criar um código novo e desconectar os celulares atuais.'},
+ newqrAsk:'Toque de novo pra criar um código novo e desconectar os celulares atuais.',msgPh:'Mensagem para 2027…',msgSend:'Enviar',msgSent:'Enviada pra TV!',msgWait:'Espera um pouco…',msgTag:'Mensagem para 2027'},
 'en':{title:'Countdown to 2027',almost:'Almost there!',together:'All together now!',happy:'Happy New Year!',
  subWait:'The final countdown starts at 23:50. The more fireworks, the bigger the finale!',subHouses:'Another light comes on every minute',subReady:'Everyone ready to count out loud',subEnd:'Tap the sky to launch more fireworks',
  sOn:'Turn on sound',sTest:'Test sound',mute:'Mute',sim:'Preview the finale',sim10:'Preview 23:50',full:'Full screen',install:'Install app',back:'Real clock',newqr:'New code',more:'More',upd:'Update',updating:'Updating…',
@@ -167,7 +180,7 @@ const T={
  kinds:{bola:'Ball',estrela:'Star',coracao:'Heart'},
  hint:"Can't hear anything? Turn up the volume on the device and the TV.",block:'The browser is blocking sound. Tap again.',
  tooSoon:"It's almost really midnight. No time left to preview!",ios:'In Safari: Share, then "Add to Home Screen".',
- newqrAsk:'Tap again to create a new code and disconnect the current phones.'},
+ newqrAsk:'Tap again to create a new code and disconnect the current phones.',msgPh:'Message for 2027…',msgSend:'Send',msgSent:'Sent to the TV!',msgWait:'Hold on a moment…',msgTag:'Message for 2027'},
 'es':{title:'Cuenta atrás para 2027',almost:'¡Ya casi!',together:'¡Todos juntos!',happy:'¡Feliz Año Nuevo!',
  subWait:'La cuenta final empieza a las 23:50. ¡Cuantos más fuegos, mayor el final!',subHouses:'Cada minuto se enciende una luz más',subReady:'Todos listos para contar en voz alta',subEnd:'Toca el cielo para lanzar más fuegos',
  sOn:'Activar sonido',sTest:'Probar sonido',mute:'Silenciar',sim:'Simular el final',sim10:'Simular las 23:50',full:'Pantalla completa',install:'Instalar app',back:'Reloj real',newqr:'Nuevo código',more:'Más',upd:'Actualizar',updating:'Actualizando…',
@@ -177,7 +190,7 @@ const T={
  kinds:{bola:'Bola',estrela:'Estrella',coracao:'Corazón'},
  hint:'¿No oyes nada? Sube el volumen del aparato y de la TV.',block:'El navegador está bloqueando el sonido. Toca otra vez.',
  tooSoon:'Falta muy poco para la medianoche real. ¡Ya no da tiempo a simular!',ios:'En Safari: Compartir, luego "Añadir a pantalla de inicio".',
- newqrAsk:'Toca otra vez para crear un código nuevo y desconectar los móviles actuales.'}};
+ newqrAsk:'Toca otra vez para crear un código nuevo y desconectar los móviles actuales.',msgPh:'Mensaje para 2027…',msgSend:'Enviar',msgSent:'¡Enviado a la TV!',msgWait:'Espera un momento…',msgTag:'Mensaje para 2027'}};
 const pick=()=>{let s;try{s=localStorage.getItem('lang2027')}catch(e){}if(T[s])return s;
   const n=(navigator.language||'pt').toLowerCase();if(n.startsWith('es'))return 'es';if(n.startsWith('en'))return 'en';if(n==='pt-br')return 'pt-BR';return 'pt-PT'};
 let lang=pick();const L=()=>T[lang];const langName=c=>(LANGS.find(l=>l[0]===c)||['',''])[1];
@@ -312,7 +325,7 @@ const applyText=()=>{document.documentElement.lang=lang;
   $('sound').textContent=on?L().sTest:L().sOn;$('mute').textContent=L().mute;$('sim').textContent=L().sim;$('sim10').textContent=L().sim10;$('full').textContent=L().full;$('inst').textContent=L().install;$('back').textContent=L().back;$('newqr').textContent=L().newqr;$('upd').textContent=L().upd;
   $('moreBtn').textContent=L().more;$('langBtn').textContent=langName(lang);$('cenBtn').textContent=CEN[lang];renderScenes();
   $('joinT').textContent=L().join;$('padtap').textContent=L().padtap;$('lblColor').textContent=L().lblColor;$('lblShape').textContent=L().lblShape;
-  $('plangBtn').textContent=langName(lang);$('pupd').textContent=L().upd;
+  $('plangBtn').textContent=langName(lang);$('pupd').textContent=L().upd;{const mi=$('msg-in');if(mi){mi.placeholder=L().msgPh;$('msg-send').textContent=L().msgSend}}
   renderLangs($('langMenu'));renderLangs($('plangMenu'));
   if(paintPad)paintPad();prev=null};
 const setLang=l=>{if(!T[l]||l===lang)return;lang=l;try{localStorage.setItem('lang2027',l)}catch(e){}loadVoice(l);applyText();closeMenus()};
@@ -375,6 +388,15 @@ if(code){
     const d=document.createElement('i');d.style.cssText=`left:${px*100}%;top:${py*100}%;background:${COL[col]}`;$('area').append(d);setTimeout(()=>d.remove(),750);
     if(navigator.vibrate)navigator.vibrate(20);
   });
+  let msgN=0,lastMsg=0,noteT=0;
+  const sendMsg=()=>{const t=$('msg-in').value.replace(/\s+/g,' ').trim().slice(0,100),now=Date.now();
+    if(!t)return;if(!net.up()){$('msg-note').textContent=L().noNet;return}
+    if(now-lastMsg<4000){$('msg-note').textContent=L().msgWait;return}
+    lastMsg=now;net.send('play',{t:'m',id:me,n:++msgN,text:t});$('msg-in').value='';
+    $('msg-note').textContent=L().msgSent;clearTimeout(noteT);noteT=setTimeout(()=>$('msg-note').textContent='',3000);
+    if(navigator.vibrate)navigator.vibrate(30)};
+  $('msg-send').onclick=sendMsg;
+  $('msg-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendMsg()}});
   applyText();
   setInterval(()=>net.send('play',{t:'p',id:me}),4000);
   setInterval(()=>{
@@ -387,10 +409,15 @@ if(code){
   /* TV */
   let room;try{room=localStorage.getItem('festa2027')}catch(e){}
   if(!/^[a-z0-9]{10}$/.test(room||'')){room=rid(10);try{localStorage.setItem('festa2027',room)}catch(e){}}
-  const seen=new Map(),done=new Map();let total=0,hits=[];
+  const seen=new Map(),done=new Map(),mdone=new Map();let total=0,hits=[];
+  const wishWrap=$('wishes'),WCOL=['#ffe27a','#ff7a5c','#7fe8d8','#ff9ecb','#9be36b','#ffffff'],WMAX=innerHeight<520?3:5;
+  let wishQ=[],wishActive=0;
+  const pumpWish=()=>{while(wishActive<WMAX&&wishQ.length){const t=wishQ.shift(),el=document.createElement('div');el.className='wish';el.style.setProperty('--wc',WCOL[Math.floor(Math.random()*WCOL.length)]);const b=document.createElement('b');b.textContent=L().msgTag;const sp=document.createElement('span');sp.textContent=t;el.append(b,sp);wishWrap.appendChild(el);requestAnimationFrame(()=>el.classList.add('show'));wishActive++;setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{el.remove();wishActive--;pumpWish()},600)},45000)}};
+  const enqueueWish=t=>{wishQ.push(t);if(wishQ.length>40)wishQ.shift();pumpWish()};
   const net=link(room,'play',m=>{
     if(typeof m.id!=='string'||!/^[a-z0-9]{8}$/.test(m.id)||(seen.size>60&&!seen.has(m.id)))return;
     seen.set(m.id,Date.now());
+    if(m.t==='m'){if(typeof m.text==='string'&&Number.isInteger(m.n)&&m.n>(mdone.get(m.id)||0)){mdone.set(m.id,m.n);const tx=m.text.slice(0,120).trim();if(tx)enqueueWish(tx)}return;}
     if(m.t!=='f'||!Number.isInteger(m.n)||m.n<=(done.get(m.id)||0))return;
     done.set(m.id,m.n);
     const t=Date.now();hits=hits.filter(h=>t-h<1000);if(hits.length>=14)return;hits.push(t);
