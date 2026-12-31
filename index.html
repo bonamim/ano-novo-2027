@@ -50,7 +50,8 @@ button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
 .pop button[aria-pressed=true]{background:#fff8ea;color:#03181f}
 .pop button[aria-pressed=true]::before{content:"✓ ";font-weight:800}
 .busy nav>button:not(#back):not(#mute),.busy nav>.menu{display:none}
-@media(max-height:470px){h1{font-size:20px}#join{display:none}}
+@media(max-height:470px){h1{font-size:18px}main{gap:2px}#join{width:clamp(104px,40vh,168px);padding:8px;font-size:12px}}
+@media(max-height:470px) and (max-width:759px){#join{position:absolute;top:max(8px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));width:clamp(96px,38vh,150px);z-index:4}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 nav,#msg{transition:opacity .4s}
 .idle nav,.idle #msg{opacity:0;pointer-events:none}.idle{cursor:none}
