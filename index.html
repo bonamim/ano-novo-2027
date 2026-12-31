@@ -76,6 +76,7 @@ nav,#msg{transition:opacity .4s}
 <script src="lib/qrcode.js"></script>
 </head>
 <body>
+<video id="nosleep" muted playsinline loop preload="auto" tabindex="-1" aria-hidden="true" style="position:fixed;top:0;left:0;width:2px;height:2px;opacity:0;pointer-events:none"><source src="wake.mp4" type="video/mp4"></video>
 <svg id="town" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
 <canvas id="sky" aria-hidden="true"></canvas>
 <main>
@@ -285,9 +286,12 @@ const tick=()=>{
 setInterval(tick,50);tick();
 
 /* ecrã sempre aceso */
-let lock=null;
-const keep=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch(e){lock=null}};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on){keep();wake()}});
+let lock=null,wantWake=false;
+const keep=async()=>{wantWake=true;
+  if('wakeLock'in navigator){try{if(!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null;if(wantWake&&!document.hidden)setTimeout(keep,900)})}return}catch(e){lock=null}}
+  const v=$('nosleep');if(v){try{const q=v.play();if(q)q.catch(()=>{})}catch(e){}}};
+addEventListener('pointerdown',keep,true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wantWake){keep();if(on)wake()}});
 
 /* menus */
 const menus=[...document.querySelectorAll('.menu')];
