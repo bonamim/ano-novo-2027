@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Contagem para 2027</title>
-<meta name="claude:search" content="Contagem regressiva de Ano Novo para 2027, em português, em que os convidados leem um código QR e lançam foguetes na TV com o telemóvel. O relógio grande arranca às 23:50, uma casa acende a cada minuto, uma voz conta os últimos 10 segundos e há fogos de artifício à meia-noite. Tem botões para simular o final e o arranque. New Year's Eve countdown timer with fireworks, for families with children.">
+<meta name="claude:search" content="Contagem regressiva de Ano Novo para 2027 em quatro línguas (português do Brasil, português de Portugal, inglês e espanhol). Os convidados leem um código QR na TV e lançam fogos de artifício com o telemóvel. Uma voz conta os últimos dez segundos e há fogos à meia-noite. New Year countdown with fireworks launched from guests' phones.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
 <meta name="theme-color" content="#03181f">
@@ -26,12 +26,14 @@ h1{margin:0;font:400 clamp(24px,5vmin,46px)/1.05 "Lilita One",system-ui,sans-ser
 #num{font:400 clamp(72px,min(25vw,34vh),330px)/1 "Lilita One",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:auto 0 0;text-shadow:0 .035em 0 #03181f}
 #num.wait{font-size:clamp(50px,min(17vw,26vh),220px)}
 #num.last{font-size:min(62vw,54vh)}
-#num.year{font-size:min(38vw,46vh);color:#ffe27a}
+#num.year{font-size:min(30vw,42vh);color:#ffe27a}
 #num.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:scale(.55)}to{transform:scale(1)}}
 #sub{margin:6px 0 auto;font-size:clamp(17px,3vmin,28px);font-weight:800;max-width:34ch;min-height:2.8em;text-shadow:0 1px 6px #03181f}
 #msg{margin:0 0 10px;min-height:1.4em;font-size:15px;color:#fff;background:#03181fd9;border-radius:10px;padding:4px 12px}
 #msg:empty{visibility:hidden}
+.lang{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;pointer-events:auto;margin-bottom:9px}
+.lang button{min-height:38px;padding:4px 13px;font-size:14px;border-radius:19px}
 nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:auto}
 button{font:800 16px Nunito,system-ui,sans-serif;min-height:46px;padding:8px 16px;border-radius:23px;border:2px solid #fff8ea;background:#03181f;color:#fff8ea;cursor:pointer}
 button.main{background:#fff8ea;color:#03181f}
@@ -40,23 +42,25 @@ button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
 .busy nav button:not(#back):not(#mute){display:none}
 @media(max-height:480px){#sub{min-height:0}h1{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-.idle nav,.idle #msg{opacity:0;pointer-events:none}nav,#msg{transition:opacity .4s}.idle{cursor:none}
+.lang,nav,#msg{transition:opacity .4s}
+.idle nav,.idle #msg,.idle .lang{opacity:0;pointer-events:none}.idle{cursor:none}
 #join{position:absolute;right:calc(env(safe-area-inset-right,0px) + max(16px,2vw));top:calc(env(safe-area-inset-top,0px) + max(16px,3vh));width:clamp(120px,17vw,250px);background:#fff;color:#03181f;border-radius:16px;padding:10px;text-align:center;font-weight:800;line-height:1.2}
 #join svg{display:block;width:100%;height:auto;margin-bottom:6px}
-#crowd{position:absolute;left:calc(env(safe-area-inset-left,0px) + max(16px,2vw));top:calc(env(safe-area-inset-top,0px) + max(16px,3vh));font-weight:800;font-size:clamp(16px,2.4vmin,26px);line-height:1.3}
-@media(max-width:640px){#join{top:calc(env(safe-area-inset-top,0px) + 64px);right:50%;transform:translateX(50%);width:130px;font-size:14px}#crowd{top:auto;bottom:250px;left:16px}}
+#crowd{position:absolute;left:calc(env(safe-area-inset-left,0px) + max(16px,2vw));top:calc(env(safe-area-inset-top,0px) + max(16px,3vh));font-weight:800;font-size:clamp(16px,2.4vmin,26px);line-height:1.3;white-space:pre-line}
+@media(max-width:640px){#join{top:calc(env(safe-area-inset-top,0px) + 64px);right:50%;transform:translateX(50%);width:140px;font-size:14px}#crowd{top:auto;bottom:250px;left:16px}}
 #pad{position:absolute;inset:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);display:flex;flex-direction:column;background:linear-gradient(#03181f,#0a5560);z-index:5}
-#pad h2{margin:14px 16px 2px;font:400 30px/1.05 "Lilita One",system-ui,sans-serif;text-align:center}
-#pad p{margin:0 16px 8px;text-align:center;font-size:16px}
-#area{flex:1;position:relative;margin:0 12px;border:3px dashed #fff8ea88;border-radius:22px;touch-action:none;overflow:hidden;display:grid;place-items:center;font:400 26px/1.15 "Lilita One",system-ui,sans-serif;text-align:center}
+#pad h2{margin:12px 16px 2px;font:400 30px/1.05 "Lilita One",system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+#pad p{margin:0 16px 8px;text-align:center;font-size:16px;min-height:1.2em}
+#area{flex:1;position:relative;margin:0 12px;border:3px dashed #fff8ea88;border-radius:22px;touch-action:none;overflow:hidden;display:grid;place-items:center;font:400 24px/1.15 "Lilita One",system-ui,sans-serif;text-align:center;padding:12px}
 #area i{position:absolute;width:24px;height:24px;margin:-12px;border-radius:50%;animation:up .7s ease-in forwards;pointer-events:none}
 @keyframes up{to{transform:translateY(-60vh) scale(.3);opacity:0}}
-.row{display:flex;gap:8px;justify-content:center;padding:10px 12px 0}
-.row:last-child{padding-bottom:16px}
-.row button{flex:1;padding:4px;min-height:50px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 12px 0}
+.row:last-child{padding-bottom:14px}
+#cols button,#kinds button{flex:1;padding:4px;min-height:50px}
 #cols button{border-color:transparent;border-radius:14px}
 .row button[aria-pressed=true]{outline:4px solid #fff;outline-offset:2px}
 #kinds button[aria-pressed=true]{background:#fff8ea;color:#03181f}
+#plangs{padding:4px 12px 10px}#plangs button{min-height:40px;font-size:14px;padding:4px 10px;border-radius:20px}
 </style>
 <script src="lib/mqtt.min.js"></script>
 <script src="lib/qrcode.js"></script>
@@ -69,6 +73,7 @@ button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
 <div id="num" class="wait" role="timer">--:--</div>
 <p id="sub"></p>
 <p id="msg" role="status"></p>
+<div id="langs" class="lang"></div>
 <nav>
 <button id="sound" class="main">Ligar som</button>
 <button id="mute" hidden>Silenciar</button>
@@ -76,22 +81,67 @@ button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
 <button id="sim10">Simular as 23:50</button>
 <button id="full">Ecrã inteiro</button>
 <button id="inst" hidden>Instalar app</button>
-<button id="back" hidden>Voltar ao relógio real</button>
+<button id="newqr" hidden>Novo código</button>
+<button id="back" hidden>Relógio real</button>
 </nav>
 </main>
 <div id="crowd" aria-live="off"></div>
-<div id="join" hidden><div id="qr"></div>Aponta a câmara e lança foguetes</div>
+<div id="join" hidden><div id="qr"></div><span id="joinT">Aponta a câmara e entra na festa</span></div>
 <section id="pad" hidden>
-<h2 id="pt">A ligar à TV…</h2><p id="ps"></p>
-<div id="area"><span>Toca aqui para lançar um foguete na TV</span></div>
+<h2 id="pt"></h2><p id="ps"></p>
+<div id="area"><span id="padtap">Toca para lançar um foguete na TV</span></div>
 <div class="row" id="cols"></div>
 <div class="row" id="kinds"></div>
+<div id="plangs" class="lang"></div>
 </section>
 <script>
 {
 const $=i=>document.getElementById(i),B=document.body;
 const TARGET=new Date(2027,0,1,0,0,0).getTime(),MIN=60000,SHOW0=60000;let SHOW=SHOW0;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* línguas */
+const LANGS=[['pt-PT','Português'],['pt-BR','Português BR'],['en','English'],['es','Español']];
+const T={
+'pt-PT':{title:'Contagem para 2027',almost:'Está quase!',together:'Todos juntos!',happy:'Feliz Ano Novo!',
+ subWait:'A contagem final começa às 23:50. Quantos mais foguetes, maior o final!',subHouses:'A cada minuto acende-se mais uma casa',subReady:'Todos a postos para contar em voz alta',subEnd:'Toca no céu para lançar mais foguetes',
+ sOn:'Ligar som',sTest:'Testar som',mute:'Silenciar',sim:'Simular o final',sim10:'Simular as 23:50',full:'Ecrã inteiro',install:'Instalar app',back:'Relógio real',newqr:'Novo código',
+ join:'Aponta a câmara e entra na festa',phones:['telemóvel ligado','telemóveis ligados'],rock:['foguete lançado','foguetes lançados'],
+ padtap:'Toca para lançar um foguete na TV',noNet:'A ligar… confirma que tens internet.',waitTV:'À espera da TV. Confirma que a página está aberta na TV.',ready:'Ligado à TV. Escolhe a cor e a forma.',count:n=>'Já lançaste '+n+' '+(n===1?'foguete':'foguetes'),
+ kinds:{bola:'Bola',estrela:'Estrela',coracao:'Coração'},
+ hint:'Não ouves nada? Aumenta o volume do aparelho e da TV.',block:'O browser está a bloquear o som. Toca outra vez.',
+ tooSoon:'Falta muito pouco para a meia-noite real. Já não dá para simular!',ios:'No Safari: Partilhar, depois "Adicionar ao ecrã principal".',
+ newqrAsk:'Toca outra vez para criar um código novo e desligar os telemóveis atuais.'},
+'pt-BR':{title:'Contagem para 2027',almost:'Tá quase!',together:'Todos juntos!',happy:'Feliz Ano Novo!',
+ subWait:'A contagem final começa às 23:50. Quanto mais fogos, maior o final!',subHouses:'A cada minuto acende mais uma casa',subReady:'Todo mundo pronto pra contar em voz alta',subEnd:'Toque no céu pra soltar mais fogos',
+ sOn:'Ligar som',sTest:'Testar som',mute:'Silenciar',sim:'Simular o final',sim10:'Simular as 23:50',full:'Tela cheia',install:'Instalar app',back:'Relógio real',newqr:'Novo código',
+ join:'Aponte a câmera e entre na festa',phones:['celular conectado','celulares conectados'],rock:['fogo lançado','fogos lançados'],
+ padtap:'Toque para soltar um fogo na TV',noNet:'Conectando… confira sua internet.',waitTV:'Esperando a TV. Confira se a página está aberta na TV.',ready:'Conectado à TV. Escolha a cor e o formato.',count:n=>'Você soltou '+n+' '+(n===1?'fogo':'fogos'),
+ kinds:{bola:'Bola',estrela:'Estrela',coracao:'Coração'},
+ hint:'Não ouve nada? Aumente o volume do aparelho e da TV.',block:'O navegador está bloqueando o som. Toque de novo.',
+ tooSoon:'Falta muito pouco pra meia-noite de verdade. Não dá mais pra simular!',ios:'No Safari: Compartilhar, depois "Adicionar à Tela de Início".',
+ newqrAsk:'Toque de novo pra criar um código novo e desconectar os celulares atuais.'},
+'en':{title:'Countdown to 2027',almost:'Almost there!',together:'All together now!',happy:'Happy New Year!',
+ subWait:'The final countdown starts at 23:50. The more fireworks, the bigger the finale!',subHouses:'Another house lights up every minute',subReady:'Everyone ready to count out loud',subEnd:'Tap the sky to launch more fireworks',
+ sOn:'Turn on sound',sTest:'Test sound',mute:'Mute',sim:'Preview the finale',sim10:'Preview 23:50',full:'Full screen',install:'Install app',back:'Real clock',newqr:'New code',
+ join:'Point your camera and join the party',phones:['phone connected','phones connected'],rock:['firework launched','fireworks launched'],
+ padtap:'Tap to launch a firework on the TV',noNet:'Connecting… check your internet.',waitTV:'Waiting for the TV. Make sure the page is open on the TV.',ready:'Connected to the TV. Pick a colour and a shape.',count:n=>"You've launched "+n+' '+(n===1?'firework':'fireworks'),
+ kinds:{bola:'Ball',estrela:'Star',coracao:'Heart'},
+ hint:"Can't hear anything? Turn up the volume on the device and the TV.",block:'The browser is blocking sound. Tap again.',
+ tooSoon:"It's almost really midnight. No time left to preview!",ios:'In Safari: Share, then "Add to Home Screen".',
+ newqrAsk:'Tap again to create a new code and disconnect the current phones.'},
+'es':{title:'Cuenta atrás para 2027',almost:'¡Ya casi!',together:'¡Todos juntos!',happy:'¡Feliz Año Nuevo!',
+ subWait:'La cuenta final empieza a las 23:50. ¡Cuantos más fuegos, mayor el final!',subHouses:'Cada minuto se enciende una casa más',subReady:'Todos listos para contar en voz alta',subEnd:'Toca el cielo para lanzar más fuegos',
+ sOn:'Activar sonido',sTest:'Probar sonido',mute:'Silenciar',sim:'Simular el final',sim10:'Simular las 23:50',full:'Pantalla completa',install:'Instalar app',back:'Reloj real',newqr:'Nuevo código',
+ join:'Apunta la cámara y entra en la fiesta',phones:['móvil conectado','móviles conectados'],rock:['fuego lanzado','fuegos lanzados'],
+ padtap:'Toca para lanzar un fuego en la TV',noNet:'Conectando… comprueba tu internet.',waitTV:'Esperando la TV. Comprueba que la página está abierta en la TV.',ready:'Conectado a la TV. Elige el color y la forma.',count:n=>'Has lanzado '+n+' '+(n===1?'fuego':'fuegos'),
+ kinds:{bola:'Bola',estrela:'Estrella',coracao:'Corazón'},
+ hint:'¿No oyes nada? Sube el volumen del aparato y de la TV.',block:'El navegador está bloqueando el sonido. Toca otra vez.',
+ tooSoon:'Falta muy poco para la medianoche real. ¡Ya no da tiempo a simular!',ios:'En Safari: Compartir, luego "Añadir a pantalla de inicio".',
+ newqrAsk:'Toca otra vez para crear un código nuevo y desconectar los móviles actuales.'}};
+const pick=()=>{let s;try{s=localStorage.getItem('lang2027')}catch(e){}if(T[s])return s;
+  const n=(navigator.language||'pt').toLowerCase();if(n.startsWith('es'))return 'es';if(n.startsWith('en'))return 'en';if(n==='pt-br')return 'pt-BR';return 'pt-PT'};
+let lang=pick();const L=()=>T[lang];
 
 /* aldeia: dez casas, uma acende por minuto */
 const walls=['#0b2f38','#123c44','#0e3540'],H=[...Array(10)].map((_,i)=>({x:8+i*99,w:84,h:[88,120,98,138,104,126,92,132,108,118][i]}));
@@ -101,30 +151,33 @@ return `<rect x="${h.x+58}" y="${y-34}" width="11" height="26" fill="#061f26"/><
 let lit=-1;
 const light=n=>{if(n===lit)return;lit=n;for(let i=0;i<10;i++)document.querySelectorAll('.w'+i).forEach(e=>e.setAttribute('fill',i<n?'#ffd766':'#04191f'))};
 
-/* som */
-let ac=null,on=false,noise=null,out=null;
-const CLIPS=['n1','n2','n3','n4','n5','n6','n7','n8','n9','n10','feliz','ligado','prep','s30','m1','m2','m3','m4','m5','m6','m7','m8','m9','m10'],raw={},buf={};
-CLIPS.forEach(k=>fetch('som/'+k+'.mp3').then(q=>{if(!q.ok)throw 0;return q.arrayBuffer()}).then(d=>{raw[k]=d;decode(k)}).catch(()=>{}));
-const decode=k=>{if(ac&&raw[k]&&!buf[k])ac.decodeAudioData(raw[k].slice(0),q=>{buf[k]=q},()=>{})};
-/* faixa muda em ciclo: no iPhone faz o som sair mesmo em modo silencioso */
+/* som: voz gravada por língua + fogos reais */
+let ac=null,on=false,out=null;
+const CLIPS=['n1','n2','n3','n4','n5','n6','n7','n8','n9','n10','feliz','ligado','prep','s30','m1','m2','m3','m4','m5','m6','m7','m8','m9','m10'];
+const SFX=['bum1','bum2','bum3','bum4','crepita1','crepita2','sobe1','sobe2'];
+let vbuf={},vraw={},vtok=0,sbuf={};
+const loadVoice=l=>{const tok=++vtok;vbuf={};vraw={};
+  CLIPS.forEach(k=>fetch('som/'+l+'/'+k+'.mp3').then(q=>{if(!q.ok)throw 0;return q.arrayBuffer()}).then(d=>{if(tok!==vtok)return;vraw[k]=d;if(ac)ac.decodeAudioData(d.slice(0),b=>{if(tok===vtok)vbuf[k]=b},()=>{})}).catch(()=>{}))};
+const loadSfx=()=>SFX.forEach(k=>{if(sbuf[k])return;fetch('som/'+k+'.mp3').then(q=>q.arrayBuffer()).then(d=>ac&&ac.decodeAudioData(d,b=>sbuf[k]=b,()=>{})).catch(()=>{})});
 const mudo=new Audio('som/silencio.mp3');mudo.loop=true;mudo.setAttribute('playsinline','');
 let cur=null;
 const say=k=>{if(!on)return;
-  if(ac&&ac.state==='running'&&buf[k]){if(cur)try{cur.stop()}catch(e){}cur=ac.createBufferSource();const g=ac.createGain();g.gain.value=1.5;cur.buffer=buf[k];cur.connect(g).connect(out);cur.start()}
-  else{const q=new Audio('som/'+k+'.mp3').play();if(q)q.catch(()=>text('msg','O som está bloqueado. Toca em "Testar som".'))}};
+  if(ac&&ac.state==='running'&&vbuf[k]){if(cur)try{cur.stop()}catch(e){}cur=ac.createBufferSource();const g=ac.createGain();g.gain.value=1.6;cur.buffer=vbuf[k];cur.connect(g).connect(out);cur.start()}
+  else{const q=new Audio('som/'+lang+'/'+k+'.mp3').play();if(q)q.catch(()=>text('msg',L().block))}};
+const playSfx=(k,g)=>{if(!ac||!sbuf[k])return;const s=ac.createBufferSource(),gn=ac.createGain();gn.gain.value=g;s.buffer=sbuf[k];s.connect(gn).connect(out);s.start()};
 const wake=()=>{if(on&&mudo.paused){const q=mudo.play();if(q)q.catch(()=>{})}if(ac&&ac.state!=='running'){const q=ac.resume();if(q)q.catch(()=>{})}};
 const soundOn=()=>{
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   on=true;
-  try{
-    if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.connect(ac.destination);
-      noise=ac.createBuffer(1,ac.sampleRate*1.5,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;CLIPS.forEach(decode)}
-  }catch(e){}
-  wake();$('sound').textContent='Testar som';$('sound').classList.remove('main');$('mute').hidden=false;
+  try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.connect(ac.destination);
+    Object.keys(vraw).forEach(k=>!vbuf[k]&&ac.decodeAudioData(vraw[k].slice(0),b=>vbuf[k]=b,()=>{}));loadSfx()}}catch(e){}
+  wake();$('sound').textContent=L().sTest;$('sound').classList.remove('main');$('mute').hidden=false;
 };
 const tone=(f,f2,len,vol,type='sine')=>{if(!on||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+len);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len)};
-const boom=v=>{if(!on||!ac)return;const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;f.type='lowpass';f.frequency.setValueAtTime(1500,t);f.frequency.exponentialRampToValueAtTime(90,t+1);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+1.2);s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+1.3)};
+const boom=big=>{if(!on||!ac)return;playSfx('bum'+(1+(Math.random()*4|0)),big?.9:.5);if(big&&Math.random()<.45)setTimeout(()=>playSfx('crepita'+(1+(Math.random()*2|0)),.5),120)};
+const whistle=()=>{if(on&&ac)playSfx('sobe'+(1+(Math.random()*2|0)),.28)};
 const bell=()=>{tone(660,655,1.4,.25);tone(990,985,1,.12)};
+loadVoice(lang);
 
 /* fogos */
 const c=$('sky'),x=c.getContext('2d'),COL=['#ffe27a','#ff7a5c','#7fe8d8','#ff9ecb','#ffffff','#9be36b'];
@@ -137,9 +190,9 @@ const burst=(px,py,big,col,kind)=>{
   if(P.length>1300)return;
   const n=calm?26:big?84:48,a=COL[Math.random()*6|0],b=COL[Math.random()*6|0],s=Math.min(W,Ht)*(big?.0085:.0055),ring=Math.random()<.3;
   for(let i=0;i<n;i++){const t=i/n*6.283,v=s*(ring?.95:.25+Math.random()*.8);const f=kind==='coracao'?heart(t):kind==='estrela'?star(t):null;P.push({x:px,y:py,vx:f?f[0]*s*1.1:Math.cos(t)*v,vy:f?f[1]*s*1.1:Math.sin(t)*v,l:1,d:.009+Math.random()*.009,c:col||(i%3?a:b),r:big?2.6:2})}
-  boom(big?.5:.25);
+  boom(big);
 };
-const launch=(tx,ty,big=true,col,kind)=>{rockets.push({col,kind,x:tx+(Math.random()-.5)*60,y:Ht*.86,sx:0,tx,ty,big,k:0});tone(320,1100,.5,.04)};
+const launch=(tx,ty,big=true,col,kind)=>{rockets.push({col,kind,x:tx+(Math.random()-.5)*60,y:Ht*.86,sx:0,tx,ty,big,k:0});whistle()};
 const show=()=>launch(W*(.1+Math.random()*.8),Ht*(.08+Math.random()*.42));
 let lastF=0;
 const draw=t=>{
@@ -157,14 +210,14 @@ draw.dirty=0;requestAnimationFrame(draw);
 c.addEventListener('pointerdown',e=>{wake();launch(e.offsetX,Math.min(e.offsetY,Ht*.7),false)});
 
 /* relógio */
-let shift=0,simEnd=0,prev=null,nextShot=0,shots=0;
+let shift=0,simEnd=0,prev=null,nextShot=0;
 const real=()=>TARGET-Date.now();
 const setNum=(t,cls,pop)=>{const n=$('num');if(n.textContent!==t)n.textContent=t;const k=cls+(pop&&!calm?' pop':'');if(pop){n.className=cls;void n.offsetWidth;n.className=k}else if(!n.classList.contains(cls||'run'))n.className=cls||'run'};
 const p2=n=>String(n).padStart(2,'0');
 const text=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
 const stop=()=>{shift=0;simEnd=0;prev=null;$('back').hidden=true;B.classList.remove('busy');text('msg','')};
-const start=left=>{soundOn();keep();if(real()<90000&&real()>-SHOW){text('msg','Falta muito pouco para a meia-noite real. Já não é hora de simular!');return}
-  shift=real()-left;simEnd=Date.now()+left+30000;prev=null;$('back').hidden=false;B.classList.add('busy');text('msg','Simulação')};
+const start=left=>{soundOn();keep();if(real()<90000&&real()>-SHOW){text('msg',L().tooSoon);return}
+  shift=real()-left;simEnd=Date.now()+left+30000;prev=null;$('back').hidden=false;B.classList.add('busy');text('msg',L().sim+' ·')};
 const tick=()=>{
   const rr=real();
   if(simEnd&&(Date.now()>simEnd||(rr<45000&&rr>-SHOW)||(rr<=10*MIN&&rr>10*MIN-600)))stop();
@@ -172,10 +225,10 @@ const tick=()=>{
   if(s>600){
     const h=Math.floor(s/3600);
     setNum(h?`${h}:${p2(Math.floor(s/60)%60)}:${p2(s%60)}`:`${Math.floor(s/60)}:${p2(s%60)}`,'wait');
-    text('ttl','Contagem para 2027');text('sub','A contagem final começa às 23:50. Quantos mais foguetes, maior o final!');light(0);
+    text('ttl',L().title);text('sub',L().subWait);light(0);
   }else if(s>10){
     setNum(`${Math.floor(s/60)}:${p2(s%60)}`,'run');
-    text('ttl','Está quase!');text('sub',s>60?'A cada minuto acende-se mais uma casa':'Todos a postos para contar em voz alta');
+    text('ttl',L().almost);text('sub',s>60?L().subHouses:L().subReady);
     light(10-Math.ceil(s/60));
     if(step){
       if(s%60===0){bell();const m=s/60;if(s!==600)launch(W*(.2+Math.random()*.6),Ht*.25);say('m'+m)}
@@ -183,13 +236,13 @@ const tick=()=>{
       if(s===13)say('prep');
     }
   }else if(s>0){
-    text('ttl','Todos juntos!');text('sub','');light(9);
+    text('ttl',L().together);text('sub','');light(9);
     if(s!==prev){setNum(String(s),'last',true);tone(150,55,.35,.55);say('n'+s)}
   }else{
-    light(10);text('ttl','Feliz Ano Novo!');text('sub','Toca no céu para lançar mais foguetes');
-    if(prev!==null&&prev>0&&prev<5){setNum('2027','year',true);say('feliz');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,f,.9,.16,'triangle'),i*130));for(let i=0;i<4;i++)setTimeout(show,i*170);nextShot=Date.now()+900}
+    light(10);text('ttl',L().happy);text('sub',L().subEnd);
+    if(prev!==null&&prev>0&&prev<5){setNum('2027','year',true);say('feliz');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,f,.9,.16,'triangle'),i*130));for(let i=0;i<5;i++)setTimeout(show,i*150);nextShot=Date.now()+900}
     else setNum('2027','year');
-    if(left>-SHOW&&!document.hidden&&Date.now()>nextShot){show();if(!calm&&Math.random()<.45)setTimeout(show,160);nextShot=Date.now()+(calm?2200:380+Math.random()*520)}
+    if(left>-SHOW&&!document.hidden&&Date.now()>nextShot){show();if(!calm&&Math.random()<.5)setTimeout(show,160);nextShot=Date.now()+(calm?2200:360+Math.random()*500)}
   }
   prev=s;
 };
@@ -199,22 +252,35 @@ setInterval(tick,50);tick();
 let lock=null;
 const keep=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch(e){lock=null}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on){keep();wake()}});
-$('sound').onclick=()=>{soundOn();keep();setTimeout(()=>{bell();say('ligado');text('msg',ac&&ac.state!=='running'?'O browser está a bloquear o som. Toca outra vez.':'Não ouves nada? Sobe o volume do aparelho e da TV.')},250)};
-$('mute').onclick=()=>{on=false;mudo.pause();if(cur)try{cur.stop()}catch(e){}$('mute').hidden=true;$('sound').textContent='Ligar som';$('sound').classList.add('main');text('msg','')};
+
+/* textos e seletor de língua */
+const renderLangs=el=>{el.innerHTML=LANGS.map(([c,n])=>`<button data-l="${c}" aria-pressed="${c===lang}">${n}</button>`).join('')};
+let paintPad=null;
+const applyText=()=>{document.documentElement.lang=lang;
+  $('sound').textContent=on?L().sTest:L().sOn;$('mute').textContent=L().mute;$('sim').textContent=L().sim;$('sim10').textContent=L().sim10;$('full').textContent=L().full;$('inst').textContent=L().install;$('back').textContent=L().back;$('newqr').textContent=L().newqr;
+  $('joinT').textContent=L().join;$('padtap').textContent=L().padtap;
+  renderLangs($('langs'));renderLangs($('plangs'));if(paintPad)paintPad();prev=null};
+const setLang=l=>{if(!T[l]||l===lang)return;lang=l;try{localStorage.setItem('lang2027',l)}catch(e){}loadVoice(l);applyText()};
+[$('langs'),$('plangs')].forEach(el=>el.onclick=e=>{const l=e.target.dataset&&e.target.dataset.l;if(l)setLang(l)});
+
+$('sound').onclick=()=>{soundOn();keep();applyText();setTimeout(()=>{bell();say('ligado');text('msg',ac&&ac.state!=='running'?L().block:L().hint)},250)};
+$('mute').onclick=()=>{on=false;mudo.pause();if(cur)try{cur.stop()}catch(e){}$('mute').hidden=true;$('sound').textContent=L().sOn;$('sound').classList.add('main');text('msg','')};
 $('sim').onclick=()=>start(15000);
 $('sim10').onclick=()=>start(10*MIN+3000);
 $('back').onclick=()=>{stop()};
+
 /* ecrã inteiro e instalação */
 const D=document,el=D.documentElement,app=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone;
 const fs=()=>D.fullscreenElement||D.webkitFullscreenElement,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if(!(el.requestFullscreen||el.webkitRequestFullscreen)||app)$('full').hidden=true;
-$('full').onclick=()=>{try{const q=fs()?(D.exitFullscreen||D.webkitExitFullscreen).call(D):(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(q)q.catch(()=>text('msg','O ecrã inteiro não está disponível neste browser.'))}catch(e){}};
+$('full').onclick=()=>{try{const q=fs()?(D.exitFullscreen||D.webkitExitFullscreen).call(D):(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(q)q.catch(()=>{})}catch(e){}};
 let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});addEventListener('appinstalled',()=>{$('inst').hidden=true});
 if(ios&&!app)$('inst').hidden=false;
-$('inst').onclick=()=>{if(ask)ask.prompt();else text('msg','No Safari: botão Partilhar, depois "Adicionar ao ecrã principal". Abre a app a partir do ícone.')};
+$('inst').onclick=()=>{if(ask)ask.prompt();else text('msg',L().ios)};
 let idle=0;const active=()=>{B.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>on&&B.classList.add('idle'),6000)};
 ['pointerdown','pointermove','keydown'].forEach(e=>addEventListener(e,active));active();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 /* festa: telemóveis -> TV, por dois servidores MQTT públicos em paralelo */
 const BROKERS=window.BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>'abcdefghjkmnpqrstuvwxyz23456789'[v%31]).join('');
@@ -225,17 +291,15 @@ const link=(room,sub,fn)=>{
     k.on('message',(t,m)=>{try{if(m.length<300)fn(JSON.parse(m.toString()))}catch(e){}});return k}):[];
   return{up:()=>cs.some(k=>k.connected),send:(t,o)=>cs.forEach(k=>k.connected&&k.publish(`ano2027/${room}/${t}`,JSON.stringify(o)))};
 };
-const KIND={bola:'Bola',estrela:'Estrela',coracao:'Coração'};
 if(code){
   /* telemóvel */
-  document.title='Lança foguetes na TV';$('pad').hidden=false;document.querySelector('main').hidden=true;
+  document.title='Lança fogos na TV';$('pad').hidden=false;document.querySelector('main').hidden=true;
   let col=Math.random()*6|0,kind='bola',tv=null,last=0,sent=0,vib=null;
   const net=link(code,'tv',m=>{if(typeof m.left==='number')tv={left:m.left,at:Date.now()}});
-  const paint=()=>{$('cols').innerHTML=COL.map((h,i)=>`<button aria-label="Cor ${i+1}" aria-pressed="${i===col}" style="background:${h}"></button>`).join('');
-    $('kinds').innerHTML=Object.entries(KIND).map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===kind}">${t}</button>`).join('')};
-  paint();
-  $('cols').onclick=e=>{const i=[...$('cols').children].indexOf(e.target);if(i>=0){col=i;paint()}};
-  $('kinds').onclick=e=>{if(e.target.dataset.k){kind=e.target.dataset.k;paint()}};
+  paintPad=()=>{$('cols').innerHTML=COL.map((h,i)=>`<button aria-label="${i+1}" aria-pressed="${i===col}" style="background:${h}"></button>`).join('');
+    $('kinds').innerHTML=Object.keys(L().kinds).map(k=>`<button data-k="${k}" aria-pressed="${k===kind}">${L().kinds[k]}</button>`).join('')};
+  $('cols').onclick=e=>{const i=[...$('cols').children].indexOf(e.target);if(i>=0){col=i;paintPad()}};
+  $('kinds').onclick=e=>{if(e.target.dataset.k){kind=e.target.dataset.k;paintPad()}};
   $('area').addEventListener('pointerdown',e=>{
     const t=Date.now();if(t-last<250||!net.up())return;last=t;
     const b=$('area').getBoundingClientRect(),px=(e.clientX-b.left)/b.width,py=(e.clientY-b.top)/b.height;
@@ -243,11 +307,12 @@ if(code){
     const d=document.createElement('i');d.style.cssText=`left:${px*100}%;top:${py*100}%;background:${COL[col]}`;$('area').append(d);setTimeout(()=>d.remove(),750);
     if(navigator.vibrate)navigator.vibrate(20);
   });
+  applyText();
   setInterval(()=>net.send('play',{t:'p',id:me}),4000);
   setInterval(()=>{
-    const live=tv&&Date.now()-tv.at<9000,left=live?tv.left-(Date.now()-tv.at):real(),q=Math.ceil(left/1000);
-    text('pt',q<=0?'Feliz 2027!':q<=10?String(q):q>3600?`${Math.floor(q/3600)}:${p2(Math.floor(q/60)%60)}:${p2(q%60)}`:`${Math.floor(q/60)}:${p2(q%60)}`);
-    text('ps',!net.up()?'A ligar… confirma que tens internet.':!live?'À espera da TV. Confirma que a página está aberta lá.':sent?`Já lançaste ${sent} ${sent===1?'foguete':'foguetes'}`:'Ligado à TV. Escolhe a cor e a forma.');
+    const liv=tv&&Date.now()-tv.at<9000,lft=liv?tv.left-(Date.now()-tv.at):real(),q=Math.ceil(lft/1000);
+    text('pt',q<=0?L().happy:q<=10?String(q):q>3600?`${Math.floor(q/3600)}:${p2(Math.floor(q/60)%60)}:${p2(q%60)}`:`${Math.floor(q/60)}:${p2(q%60)}`);
+    text('ps',!net.up()?L().noNet:!liv?L().waitTV:sent?L().count(sent):L().ready);
     if(q!==vib&&q<=10&&q>=0&&navigator.vibrate)navigator.vibrate(q?60:[200,80,200,80,400]);vib=q;
   },100);
 }else{
@@ -262,14 +327,17 @@ if(code){
     done.set(m.id,m.n);
     const t=Date.now();hits=hits.filter(h=>t-h<1000);if(hits.length>=14)return;hits.push(t);
     const f=(v,d)=>typeof v==='number'&&v>=0&&v<=1?v:d;
-    launch(W*(.05+.9*f(m.x,.5)),Ht*(.07+.5*f(m.y,.4)),true,COL[m.c]||COL[0],KIND[m.k]&&m.k);
+    launch(W*(.05+.9*f(m.x,.5)),Ht*(.07+.5*f(m.y,.4)),true,COL[m.c]||COL[0],({bola:1,estrela:1,coracao:1}[m.k]&&m.k));
     total++;SHOW=SHOW0+Math.min(total,240)*500;
   });
   if(/^https?:$/.test(location.protocol)&&window.qrcode&&window.mqtt){
-    const g=qrcode(0,'M');g.addData(location.origin+location.pathname+'#festa-'+room);g.make();$('qr').innerHTML=g.createSvgTag({cellSize:4,margin:2,scalable:true});$('join').hidden=false;
+    const g=qrcode(0,'M');g.addData(location.origin+location.pathname+'#festa-'+room);g.make();$('qr').innerHTML=g.createSvgTag({cellSize:4,margin:2,scalable:true});$('join').hidden=false;$('newqr').hidden=false;
   }
+  let qrArm=0;
+  $('newqr').onclick=()=>{const t=Date.now();if(t-qrArm<4000){try{localStorage.setItem('festa2027',rid(10))}catch(e){}location.reload()}else{qrArm=t;text('msg',L().newqrAsk)}};
+  applyText();
   setInterval(()=>{const t=Date.now();seen.forEach((v,k)=>t-v>13000&&seen.delete(k));
-    const n=seen.size;$('crowd').innerText=n||total?`${n} ${n===1?'telemóvel ligado':'telemóveis ligados'}\n${total} ${total===1?'foguete lançado':'foguetes lançados'}`:'';
+    const n=seen.size,P=L().phones,R=L().rock;$('crowd').textContent=n||total?`${n} ${n===1?P[0]:P[1]}\n${total} ${total===1?R[0]:R[1]}`:'';
     net.send('tv',{left:real()-shift})},1000);
 }
 }
