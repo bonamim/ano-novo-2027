@@ -21,46 +21,55 @@ body{margin:0;color-scheme:dark;color:#fff8ea;font:600 17px/1.4 Nunito,system-ui
 body::before{content:"";position:absolute;left:0;right:0;bottom:0;height:105px;background:#03181f}
 @media(max-width:640px){#town{bottom:156px}body::before{height:157px}}
 #sky{top:0;height:100%}
-main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(env(safe-area-inset-top,0px) + max(16px,3vh)) 16px calc(env(safe-area-inset-bottom,0px) + 14px);pointer-events:none}
+main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + max(14px,2.5vh)) 16px calc(env(safe-area-inset-bottom,0px) + 14px);pointer-events:none}
 h1{margin:0;font:400 clamp(24px,5vmin,46px)/1.05 "Lilita One",system-ui,sans-serif}
-#num{font:400 clamp(72px,min(25vw,34vh),330px)/1 "Lilita One",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:auto 0 0;text-shadow:0 .035em 0 #03181f}
-#num.wait{font-size:clamp(50px,min(17vw,26vh),220px)}
-#num.last{font-size:min(62vw,54vh)}
-#num.year{font-size:min(30vw,42vh);color:#ffe27a}
+.hero{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#num{margin:0;font:400 clamp(72px,min(25vw,34vh),300px)/1 "Lilita One",system-ui,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 .035em 0 #03181f}
+#num.wait{font-size:clamp(50px,min(16vw,22vh),200px)}
+#num.last{font-size:min(58vw,50vh)}
+#num.year{font-size:min(30vw,40vh);color:#ffe27a}
 #num.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:scale(.55)}to{transform:scale(1)}}
-#sub{margin:6px 0 auto;font-size:clamp(17px,3vmin,28px);font-weight:800;max-width:34ch;min-height:2.8em;text-shadow:0 1px 6px #03181f}
-#msg{margin:0 0 10px;min-height:1.4em;font-size:15px;color:#fff;background:#03181fd9;border-radius:10px;padding:4px 12px}
-#msg:empty{visibility:hidden}
-.lang{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;pointer-events:auto;margin-bottom:9px}
-.lang button{min-height:38px;padding:4px 13px;font-size:14px;border-radius:19px}
-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:auto}
-button{font:800 16px Nunito,system-ui,sans-serif;min-height:46px;padding:8px 16px;border-radius:23px;border:2px solid #fff8ea;background:#03181f;color:#fff8ea;cursor:pointer}
-button.main{background:#fff8ea;color:#03181f}
+#sub{margin:0;font-size:clamp(16px,2.8vmin,27px);font-weight:800;max-width:30ch;text-shadow:0 1px 6px #03181f}
+#msg{margin:0;max-width:34ch;font-size:15px;color:#fff;background:#03181fe6;border-radius:12px;padding:6px 14px}
+#msg:empty{display:none}
+#join{width:min(52vw,210px);background:#fff;color:#03181f;border-radius:18px;padding:11px;text-align:center;font-weight:800;line-height:1.15;font-size:15px;box-shadow:0 8px 28px #0007}
+#join svg{display:block;width:100%;height:auto;margin-bottom:6px;border-radius:4px}
+@media(min-width:760px){#join{position:absolute;top:calc(env(safe-area-inset-top,0px) + max(16px,3vh));right:max(16px,2vw);width:clamp(150px,16vw,232px);z-index:4}}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;pointer-events:auto;background:#03181f8c;padding:9px 11px;border-radius:24px;max-width:min(700px,95vw)}
+button{font:800 16px Nunito,system-ui,sans-serif;min-height:46px;padding:9px 17px;border-radius:23px;border:2px solid #fff8ea;background:#0c2a31;color:#fff8ea;cursor:pointer;white-space:nowrap}
+button.main{background:#fff8ea;color:#03181f;border-color:#fff8ea}
 button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
 [hidden]{display:none!important}
-.busy nav button:not(#back):not(#mute){display:none}
-@media(max-height:480px){#sub{min-height:0}h1{font-size:20px}}
+.menu{position:relative;display:inline-flex}
+.menu>button::after{content:" ▾";font-size:.8em;opacity:.8}
+.pop{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:#06252e;border:2px solid #ffffff2b;border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:3px;min-width:190px;box-shadow:0 12px 34px #000b;z-index:20}
+.pop button{width:100%;justify-content:flex-start;text-align:left;border:0;background:transparent;border-radius:11px;min-height:46px;padding:10px 14px;font-weight:700}
+.pop button::after{content:none}
+.pop button:hover{background:#ffffff14}
+.pop button[aria-pressed=true]{background:#fff8ea;color:#03181f}
+.pop button[aria-pressed=true]::before{content:"✓ ";font-weight:800}
+.busy nav>button:not(#back):not(#mute),.busy nav>.menu{display:none}
+@media(max-height:470px){h1{font-size:20px}#join{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-.lang,nav,#msg{transition:opacity .4s}
-.idle nav,.idle #msg,.idle .lang{opacity:0;pointer-events:none}.idle{cursor:none}
-#join{position:absolute;right:calc(env(safe-area-inset-right,0px) + max(16px,2vw));top:calc(env(safe-area-inset-top,0px) + max(16px,3vh));width:clamp(120px,17vw,250px);background:#fff;color:#03181f;border-radius:16px;padding:10px;text-align:center;font-weight:800;line-height:1.2}
-#join svg{display:block;width:100%;height:auto;margin-bottom:6px}
-#crowd{position:absolute;left:calc(env(safe-area-inset-left,0px) + max(16px,2vw));top:calc(env(safe-area-inset-top,0px) + max(16px,3vh));font-weight:800;font-size:clamp(16px,2.4vmin,26px);line-height:1.3;white-space:pre-line}
-@media(max-width:640px){#join{top:calc(env(safe-area-inset-top,0px) + 64px);right:50%;transform:translateX(50%);width:140px;font-size:14px}#crowd{top:auto;bottom:250px;left:16px}}
+nav,#msg{transition:opacity .4s}
+.idle nav,.idle #msg{opacity:0;pointer-events:none}.idle{cursor:none}
+#crowd{position:absolute;left:calc(env(safe-area-inset-left,0px) + max(14px,2vw));top:calc(env(safe-area-inset-top,0px) + max(14px,2.5vh));font-weight:800;font-size:clamp(14px,2.2vmin,24px);line-height:1.3;white-space:pre-line;text-shadow:0 1px 5px #000a;z-index:3}
 #pad{position:absolute;inset:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);display:flex;flex-direction:column;background:linear-gradient(#03181f,#0a5560);z-index:5}
-#pad h2{margin:12px 16px 2px;font:400 30px/1.05 "Lilita One",system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
-#pad p{margin:0 16px 8px;text-align:center;font-size:16px;min-height:1.2em}
-#area{flex:1;position:relative;margin:0 12px;border:3px dashed #fff8ea88;border-radius:22px;touch-action:none;overflow:hidden;display:grid;place-items:center;font:400 24px/1.15 "Lilita One",system-ui,sans-serif;text-align:center;padding:12px}
-#area i{position:absolute;width:24px;height:24px;margin:-12px;border-radius:50%;animation:up .7s ease-in forwards;pointer-events:none}
-@keyframes up{to{transform:translateY(-60vh) scale(.3);opacity:0}}
-.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 12px 0}
-.row:last-child{padding-bottom:14px}
-#cols button,#kinds button{flex:1;padding:4px;min-height:50px}
+#pad h2{margin:12px 16px 0;font:400 clamp(26px,8vw,38px)/1.05 "Lilita One",system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+#pad p{margin:2px 16px 6px;text-align:center;font-size:15px;min-height:1.2em;opacity:.95}
+#area{flex:1;position:relative;margin:0 12px;border:3px dashed #fff8ea7a;border-radius:22px;touch-action:none;overflow:hidden;display:grid;place-items:center;font:400 23px/1.2 "Lilita One",system-ui,sans-serif;text-align:center;padding:14px;background:#ffffff0a}
+#area i{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;animation:up .7s ease-in forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-55vh) scale(.3);opacity:0}}
+.row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:9px 12px 0}
+.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin:10px 16px 0;text-align:center}
+#cols button,#kinds button{flex:1;padding:4px;min-height:52px}
 #cols button{border-color:transparent;border-radius:14px}
-.row button[aria-pressed=true]{outline:4px solid #fff;outline-offset:2px}
-#kinds button[aria-pressed=true]{background:#fff8ea;color:#03181f}
-#plangs{padding:4px 12px 10px}#plangs button{min-height:40px;font-size:14px;padding:4px 10px;border-radius:20px}
+.sel{outline:4px solid #fff;outline-offset:2px}
+#kinds button.sel{background:#fff8ea;color:#03181f;outline:0}
+#padbar{padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 12px);gap:10px}
+#padbar button{min-height:44px;font-size:15px;padding:8px 16px}
+#padbar .pop button{min-height:46px}
 </style>
 <script src="lib/mqtt.min.js"></script>
 <script src="lib/qrcode.js"></script>
@@ -70,29 +79,48 @@ button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
 <canvas id="sky" aria-hidden="true"></canvas>
 <main>
 <h1 id="ttl">Contagem para 2027</h1>
+<div id="join" hidden><div id="qr"></div><span id="joinT">Aponta a câmara e entra na festa</span></div>
+<div class="hero">
 <div id="num" class="wait" role="timer">--:--</div>
 <p id="sub"></p>
+</div>
 <p id="msg" role="status"></p>
-<div id="langs" class="lang"></div>
 <nav>
 <button id="sound" class="main">Ligar som</button>
 <button id="mute" hidden>Silenciar</button>
 <button id="sim">Simular o final</button>
-<button id="sim10">Simular as 23:50</button>
 <button id="full">Ecrã inteiro</button>
-<button id="inst" hidden>Instalar app</button>
-<button id="newqr" hidden>Novo código</button>
+<div class="menu">
+<button id="moreBtn" aria-haspopup="true" aria-expanded="false">Mais</button>
+<div id="moreMenu" class="pop" role="menu" hidden>
+<button id="sim10" role="menuitem">Simular as 23:50</button>
+<button id="inst" role="menuitem" hidden>Instalar app</button>
+<button id="newqr" role="menuitem" hidden>Novo código</button>
+<button id="upd" role="menuitem">Atualizar</button>
+</div>
+</div>
+<div class="menu">
+<button id="langBtn" aria-haspopup="true" aria-expanded="false">Português</button>
+<div id="langMenu" class="pop" role="menu" hidden></div>
+</div>
 <button id="back" hidden>Relógio real</button>
 </nav>
 </main>
 <div id="crowd" aria-live="off"></div>
-<div id="join" hidden><div id="qr"></div><span id="joinT">Aponta a câmara e entra na festa</span></div>
 <section id="pad" hidden>
 <h2 id="pt"></h2><p id="ps"></p>
 <div id="area"><span id="padtap">Toca para lançar um foguete na TV</span></div>
+<p class="lbl" id="lblColor"></p>
 <div class="row" id="cols"></div>
+<p class="lbl" id="lblShape"></p>
 <div class="row" id="kinds"></div>
-<div id="plangs" class="lang"></div>
+<div class="row" id="padbar">
+<div class="menu">
+<button id="plangBtn" aria-haspopup="true" aria-expanded="false">Português</button>
+<div id="plangMenu" class="pop" role="menu" hidden></div>
+</div>
+<button id="pupd">Atualizar</button>
+</div>
 </section>
 <script>
 {
@@ -105,7 +133,8 @@ const LANGS=[['pt-PT','Português'],['pt-BR','Português BR'],['en','English'],[
 const T={
 'pt-PT':{title:'Contagem para 2027',almost:'Está quase!',together:'Todos juntos!',happy:'Feliz Ano Novo!',
  subWait:'A contagem final começa às 23:50. Quantos mais foguetes, maior o final!',subHouses:'A cada minuto acende-se mais uma casa',subReady:'Todos a postos para contar em voz alta',subEnd:'Toca no céu para lançar mais foguetes',
- sOn:'Ligar som',sTest:'Testar som',mute:'Silenciar',sim:'Simular o final',sim10:'Simular as 23:50',full:'Ecrã inteiro',install:'Instalar app',back:'Relógio real',newqr:'Novo código',
+ sOn:'Ligar som',sTest:'Testar som',mute:'Silenciar',sim:'Simular o final',sim10:'Simular as 23:50',full:'Ecrã inteiro',install:'Instalar app',back:'Relógio real',newqr:'Novo código',more:'Mais',upd:'Atualizar',updating:'A atualizar…',
+ lblColor:'Cor',lblShape:'Forma',
  join:'Aponta a câmara e entra na festa',phones:['telemóvel ligado','telemóveis ligados'],rock:['foguete lançado','foguetes lançados'],
  padtap:'Toca para lançar um foguete na TV',noNet:'A ligar… confirma que tens internet.',waitTV:'À espera da TV. Confirma que a página está aberta na TV.',ready:'Ligado à TV. Escolhe a cor e a forma.',count:n=>'Já lançaste '+n+' '+(n===1?'foguete':'foguetes'),
  kinds:{bola:'Bola',estrela:'Estrela',coracao:'Coração'},
@@ -114,7 +143,8 @@ const T={
  newqrAsk:'Toca outra vez para criar um código novo e desligar os telemóveis atuais.'},
 'pt-BR':{title:'Contagem para 2027',almost:'Tá quase!',together:'Todos juntos!',happy:'Feliz Ano Novo!',
  subWait:'A contagem final começa às 23:50. Quanto mais fogos, maior o final!',subHouses:'A cada minuto acende mais uma casa',subReady:'Todo mundo pronto pra contar em voz alta',subEnd:'Toque no céu pra soltar mais fogos',
- sOn:'Ligar som',sTest:'Testar som',mute:'Silenciar',sim:'Simular o final',sim10:'Simular as 23:50',full:'Tela cheia',install:'Instalar app',back:'Relógio real',newqr:'Novo código',
+ sOn:'Ligar som',sTest:'Testar som',mute:'Silenciar',sim:'Simular o final',sim10:'Simular as 23:50',full:'Tela cheia',install:'Instalar app',back:'Relógio real',newqr:'Novo código',more:'Mais',upd:'Atualizar',updating:'Atualizando…',
+ lblColor:'Cor',lblShape:'Formato',
  join:'Aponte a câmera e entre na festa',phones:['celular conectado','celulares conectados'],rock:['fogo lançado','fogos lançados'],
  padtap:'Toque para soltar um fogo na TV',noNet:'Conectando… confira sua internet.',waitTV:'Esperando a TV. Confira se a página está aberta na TV.',ready:'Conectado à TV. Escolha a cor e o formato.',count:n=>'Você soltou '+n+' '+(n===1?'fogo':'fogos'),
  kinds:{bola:'Bola',estrela:'Estrela',coracao:'Coração'},
@@ -123,7 +153,8 @@ const T={
  newqrAsk:'Toque de novo pra criar um código novo e desconectar os celulares atuais.'},
 'en':{title:'Countdown to 2027',almost:'Almost there!',together:'All together now!',happy:'Happy New Year!',
  subWait:'The final countdown starts at 23:50. The more fireworks, the bigger the finale!',subHouses:'Another house lights up every minute',subReady:'Everyone ready to count out loud',subEnd:'Tap the sky to launch more fireworks',
- sOn:'Turn on sound',sTest:'Test sound',mute:'Mute',sim:'Preview the finale',sim10:'Preview 23:50',full:'Full screen',install:'Install app',back:'Real clock',newqr:'New code',
+ sOn:'Turn on sound',sTest:'Test sound',mute:'Mute',sim:'Preview the finale',sim10:'Preview 23:50',full:'Full screen',install:'Install app',back:'Real clock',newqr:'New code',more:'More',upd:'Update',updating:'Updating…',
+ lblColor:'Colour',lblShape:'Shape',
  join:'Point your camera and join the party',phones:['phone connected','phones connected'],rock:['firework launched','fireworks launched'],
  padtap:'Tap to launch a firework on the TV',noNet:'Connecting… check your internet.',waitTV:'Waiting for the TV. Make sure the page is open on the TV.',ready:'Connected to the TV. Pick a colour and a shape.',count:n=>"You've launched "+n+' '+(n===1?'firework':'fireworks'),
  kinds:{bola:'Ball',estrela:'Star',coracao:'Heart'},
@@ -132,7 +163,8 @@ const T={
  newqrAsk:'Tap again to create a new code and disconnect the current phones.'},
 'es':{title:'Cuenta atrás para 2027',almost:'¡Ya casi!',together:'¡Todos juntos!',happy:'¡Feliz Año Nuevo!',
  subWait:'La cuenta final empieza a las 23:50. ¡Cuantos más fuegos, mayor el final!',subHouses:'Cada minuto se enciende una casa más',subReady:'Todos listos para contar en voz alta',subEnd:'Toca el cielo para lanzar más fuegos',
- sOn:'Activar sonido',sTest:'Probar sonido',mute:'Silenciar',sim:'Simular el final',sim10:'Simular las 23:50',full:'Pantalla completa',install:'Instalar app',back:'Reloj real',newqr:'Nuevo código',
+ sOn:'Activar sonido',sTest:'Probar sonido',mute:'Silenciar',sim:'Simular el final',sim10:'Simular las 23:50',full:'Pantalla completa',install:'Instalar app',back:'Reloj real',newqr:'Nuevo código',more:'Más',upd:'Actualizar',updating:'Actualizando…',
+ lblColor:'Color',lblShape:'Forma',
  join:'Apunta la cámara y entra en la fiesta',phones:['móvil conectado','móviles conectados'],rock:['fuego lanzado','fuegos lanzados'],
  padtap:'Toca para lanzar un fuego en la TV',noNet:'Conectando… comprueba tu internet.',waitTV:'Esperando la TV. Comprueba que la página está abierta en la TV.',ready:'Conectado a la TV. Elige el color y la forma.',count:n=>'Has lanzado '+n+' '+(n===1?'fuego':'fuegos'),
  kinds:{bola:'Bola',estrela:'Estrella',coracao:'Corazón'},
@@ -141,7 +173,7 @@ const T={
  newqrAsk:'Toca otra vez para crear un código nuevo y desconectar los móviles actuales.'}};
 const pick=()=>{let s;try{s=localStorage.getItem('lang2027')}catch(e){}if(T[s])return s;
   const n=(navigator.language||'pt').toLowerCase();if(n.startsWith('es'))return 'es';if(n.startsWith('en'))return 'en';if(n==='pt-br')return 'pt-BR';return 'pt-PT'};
-let lang=pick();const L=()=>T[lang];
+let lang=pick();const L=()=>T[lang];const langName=c=>(LANGS.find(l=>l[0]===c)||['',''])[1];
 
 /* aldeia: dez casas, uma acende por minuto */
 const walls=['#0b2f38','#123c44','#0e3540'],H=[...Array(10)].map((_,i)=>({x:8+i*99,w:84,h:[88,120,98,138,104,126,92,132,108,118][i]}));
@@ -216,7 +248,7 @@ const setNum=(t,cls,pop)=>{const n=$('num');if(n.textContent!==t)n.textContent=t
 const p2=n=>String(n).padStart(2,'0');
 const text=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
 const stop=()=>{shift=0;simEnd=0;prev=null;$('back').hidden=true;B.classList.remove('busy');text('msg','')};
-const start=left=>{soundOn();keep();if(real()<90000&&real()>-SHOW){text('msg',L().tooSoon);return}
+const start=left=>{soundOn();keep();closeMenus();if(real()<90000&&real()>-SHOW){text('msg',L().tooSoon);return}
   shift=real()-left;simEnd=Date.now()+left+30000;prev=null;$('back').hidden=false;B.classList.add('busy');text('msg',L().sim+' ·')};
 const tick=()=>{
   const rr=real();
@@ -253,21 +285,40 @@ let lock=null;
 const keep=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch(e){lock=null}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on){keep();wake()}});
 
+/* menus */
+const menus=[...document.querySelectorAll('.menu')];
+const closeMenus=ex=>menus.forEach(m=>{if(m!==ex){m.querySelector('.pop').hidden=true;m.querySelector('[aria-haspopup]').setAttribute('aria-expanded','false')}});
+menus.forEach(m=>{const b=m.querySelector('[aria-haspopup]'),p=m.querySelector('.pop');
+  b.addEventListener('click',e=>{e.stopPropagation();const open=p.hidden;closeMenus(m);p.hidden=!open;b.setAttribute('aria-expanded',String(open))});
+  p.addEventListener('click',e=>e.stopPropagation())});
+addEventListener('click',()=>closeMenus());
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+
 /* textos e seletor de língua */
-const renderLangs=el=>{el.innerHTML=LANGS.map(([c,n])=>`<button data-l="${c}" aria-pressed="${c===lang}">${n}</button>`).join('')};
 let paintPad=null;
+const renderLangs=el=>{if(el)el.innerHTML=LANGS.map(([c,n])=>`<button role="menuitem" data-l="${c}" aria-pressed="${c===lang}">${n}</button>`).join('')};
 const applyText=()=>{document.documentElement.lang=lang;
-  $('sound').textContent=on?L().sTest:L().sOn;$('mute').textContent=L().mute;$('sim').textContent=L().sim;$('sim10').textContent=L().sim10;$('full').textContent=L().full;$('inst').textContent=L().install;$('back').textContent=L().back;$('newqr').textContent=L().newqr;
-  $('joinT').textContent=L().join;$('padtap').textContent=L().padtap;
-  renderLangs($('langs'));renderLangs($('plangs'));if(paintPad)paintPad();prev=null};
-const setLang=l=>{if(!T[l]||l===lang)return;lang=l;try{localStorage.setItem('lang2027',l)}catch(e){}loadVoice(l);applyText()};
-[$('langs'),$('plangs')].forEach(el=>el.onclick=e=>{const l=e.target.dataset&&e.target.dataset.l;if(l)setLang(l)});
+  $('sound').textContent=on?L().sTest:L().sOn;$('mute').textContent=L().mute;$('sim').textContent=L().sim;$('sim10').textContent=L().sim10;$('full').textContent=L().full;$('inst').textContent=L().install;$('back').textContent=L().back;$('newqr').textContent=L().newqr;$('upd').textContent=L().upd;
+  $('moreBtn').textContent=L().more;$('langBtn').textContent=langName(lang);
+  $('joinT').textContent=L().join;$('padtap').textContent=L().padtap;$('lblColor').textContent=L().lblColor;$('lblShape').textContent=L().lblShape;
+  $('plangBtn').textContent=langName(lang);$('pupd').textContent=L().upd;
+  renderLangs($('langMenu'));renderLangs($('plangMenu'));
+  if(paintPad)paintPad();prev=null};
+const setLang=l=>{if(!T[l]||l===lang)return;lang=l;try{localStorage.setItem('lang2027',l)}catch(e){}loadVoice(l);applyText();closeMenus()};
+[$('langMenu'),$('plangMenu')].forEach(el=>el&&(el.onclick=e=>{const l=e.target.dataset&&e.target.dataset.l;if(l){setLang(l);closeMenus()}}));
 
 $('sound').onclick=()=>{soundOn();keep();applyText();setTimeout(()=>{bell();say('ligado');text('msg',ac&&ac.state!=='running'?L().block:L().hint)},250)};
 $('mute').onclick=()=>{on=false;mudo.pause();if(cur)try{cur.stop()}catch(e){}$('mute').hidden=true;$('sound').textContent=L().sOn;$('sound').classList.add('main');text('msg','')};
 $('sim').onclick=()=>start(15000);
-$('sim10').onclick=()=>start(10*MIN+3000);
+$('sim10').onclick=()=>{closeMenus();start(10*MIN+3000)};
 $('back').onclick=()=>{stop()};
+
+/* atualizar: limpa a cache e recarrega do servidor */
+const doUpdate=async()=>{closeMenus();text('msg',L().updating);
+  try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}
+    if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
+  location.replace(location.origin+location.pathname+'?v='+Date.now()+location.hash)};
+$('upd').onclick=doUpdate;$('pupd').onclick=doUpdate;
 
 /* ecrã inteiro e instalação */
 const D=document,el=D.documentElement,app=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone;
@@ -276,8 +327,8 @@ if(!(el.requestFullscreen||el.webkitRequestFullscreen)||app)$('full').hidden=tru
 $('full').onclick=()=>{try{const q=fs()?(D.exitFullscreen||D.webkitExitFullscreen).call(D):(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(q)q.catch(()=>{})}catch(e){}};
 let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});addEventListener('appinstalled',()=>{$('inst').hidden=true});
 if(ios&&!app)$('inst').hidden=false;
-$('inst').onclick=()=>{if(ask)ask.prompt();else text('msg',L().ios)};
-let idle=0;const active=()=>{B.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>on&&B.classList.add('idle'),6000)};
+$('inst').onclick=()=>{closeMenus();if(ask)ask.prompt();else text('msg',L().ios)};
+let idle=0;const active=()=>{B.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>on&&B.classList.add('idle'),7000)};
 ['pointerdown','pointermove','keydown'].forEach(e=>addEventListener(e,active));active();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
@@ -296,8 +347,8 @@ if(code){
   document.title='Lança fogos na TV';$('pad').hidden=false;document.querySelector('main').hidden=true;
   let col=Math.random()*6|0,kind='bola',tv=null,last=0,sent=0,vib=null;
   const net=link(code,'tv',m=>{if(typeof m.left==='number')tv={left:m.left,at:Date.now()}});
-  paintPad=()=>{$('cols').innerHTML=COL.map((h,i)=>`<button aria-label="${i+1}" aria-pressed="${i===col}" style="background:${h}"></button>`).join('');
-    $('kinds').innerHTML=Object.keys(L().kinds).map(k=>`<button data-k="${k}" aria-pressed="${k===kind}">${L().kinds[k]}</button>`).join('')};
+  paintPad=()=>{$('cols').innerHTML=COL.map((h,i)=>`<button aria-label="${i+1}" class="${i===col?'sel':''}" style="background:${h}"></button>`).join('');
+    $('kinds').innerHTML=Object.keys(L().kinds).map(k=>`<button data-k="${k}" class="${k===kind?'sel':''}">${L().kinds[k]}</button>`).join('')};
   $('cols').onclick=e=>{const i=[...$('cols').children].indexOf(e.target);if(i>=0){col=i;paintPad()}};
   $('kinds').onclick=e=>{if(e.target.dataset.k){kind=e.target.dataset.k;paintPad()}};
   $('area').addEventListener('pointerdown',e=>{
@@ -334,10 +385,10 @@ if(code){
     const g=qrcode(0,'M');g.addData(location.origin+location.pathname+'#festa-'+room);g.make();$('qr').innerHTML=g.createSvgTag({cellSize:4,margin:2,scalable:true});$('join').hidden=false;$('newqr').hidden=false;
   }
   let qrArm=0;
-  $('newqr').onclick=()=>{const t=Date.now();if(t-qrArm<4000){try{localStorage.setItem('festa2027',rid(10))}catch(e){}location.reload()}else{qrArm=t;text('msg',L().newqrAsk)}};
+  $('newqr').onclick=()=>{const t=Date.now();if(t-qrArm<4000){try{localStorage.setItem('festa2027',rid(10))}catch(e){}location.reload()}else{qrArm=t;closeMenus();text('msg',L().newqrAsk)}};
   applyText();
   setInterval(()=>{const t=Date.now();seen.forEach((v,k)=>t-v>13000&&seen.delete(k));
-    const n=seen.size,P=L().phones,R=L().rock;$('crowd').textContent=n||total?`${n} ${n===1?P[0]:P[1]}\n${total} ${total===1?R[0]:R[1]}`:'';
+    const n=seen.size,ph=L().phones,rk=L().rock;$('crowd').textContent=n||total?`${n} ${n===1?ph[0]:ph[1]}\n${total} ${total===1?rk[0]:rk[1]}`:'';
     net.send('tv',{left:real()-shift})},1000);
 }
 }
